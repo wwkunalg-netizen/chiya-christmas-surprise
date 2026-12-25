@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b22">
+<title>A little Christmas surprise for Chiya</title>
+<style>
+:root{--green:#102b22;--green2:#1d4937;--gold:#f4d99a;--cream:#fff8e9;--muted:#d9e5da}
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 10%,#285640 0%,#173b2d 38%,#0b211a 100%)}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.wrap{position:relative;z-index:1;width:min(92vw,560px);min-height:590px;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;min-height:520px;border:1px solid #d8bd7b66;border-radius:28px;background:linear-gradient(145deg,#173d2eeb,#0c251deb);box-shadow:0 24px 80px #0007,inset 0 1px #ffffff18;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,7vw,54px);position:relative;overflow:hidden}
+.card:before,.card:after{content:'✦';position:absolute;color:#e8cf8a88;font-size:22px}.card:before{top:24px;left:26px}.card:after{bottom:24px;right:26px}
+.scene{display:none;width:100%;animation:appear .8s ease both}.scene.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(36px,8vw,58px);line-height:1.08;font-weight:normal;color:var(--gold);margin:18px 0}
+h2{font-size:clamp(30px,7vw,46px);line-height:1.12;font-weight:normal;color:var(--gold);margin:16px 0}
+p{font:16px/1.8 Arial,sans-serif;color:var(--muted);max-width:390px;margin:12px auto}
+.tree{font-size:66px;line-height:1.2;margin:14px 0;filter:drop-shadow(0 5px 14px #0005);animation:sway 3s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg) translateY(-4px)}}
+button{margin-top:18px;border:1px solid var(--gold);border-radius:999px;padding:14px 25px;background:#f4d99a;color:#173629;font:600 13px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px #0003;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0004}button:focus-visible{outline:3px solid white;outline-offset:4px}
+.small{font-size:13px;color:#c9d7ca}.reply-option{display:block;width:100%;max-width:410px;margin:12px auto 0;line-height:1.5;white-space:normal}.reply-option.secondary{background:transparent;color:var(--cream);border-color:#d9e5da88}.reply-note{margin-top:18px;padding:14px 16px;border:1px solid #d8bd7b66;border-radius:16px;background:#ffffff0b}.reply-note p{margin:4px auto}.reply-option.selected{background:#fff8e9;color:#173629;outline:2px solid var(--gold);outline-offset:3px}.send-reply{display:none}.send-reply.visible{display:inline-block}.status{font:13px/1.5 Arial,sans-serif;color:var(--gold);margin:12px auto 0;max-width:390px}.heart{display:inline-block;color:#f0a6a6;animation:pulse 1.3s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.22)}}
+.progress{display:flex;gap:7px;justify-content:center;margin-top:30px}.dot{height:5px;width:23px;border-radius:9px;background:#ffffff30}.dot.on{background:var(--gold)}
+@media(max-height:700px){.wrap{min-height:100svh;padding:12px}.card{min-height:480px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main class="wrap"><section class="card" aria-live="polite">
+  <div class="scene active" data-scene="0">
+    <div class="kicker">A little Christmas surprise</div>
+    <div class="tree">🎄</div>
+    <h1>Merry Christmas,<br>Chiya!</h1>
+    <p>May your day be bright with little joys, warm moments, and plenty of reasons to smile.</p>
+    <button onclick="showScene(1)">Open your little surprise&nbsp; →</button>
+  </div>
+  <div class="scene" data-scene="1">
+    <div class="kicker">Just one little thing</div>
+    <div class="tree">✨</div>
+    <h2>Hey, Chiya...</h2>
+    <p>Some things are easier to feel than to say, but I didn't want this little thought to go unspoken.</p>
+    <p>So, in the spirit of Christmas, I thought I'd share it with you, simply and sincerely.</p>
+    <button onclick="showScene(2)">Tell me&nbsp; →</button>
+  </div>
+  <div class="scene" data-scene="2">
+    <div class="kicker">From me, honestly</div>
+    <div class="tree">💌</div>
+    <h1 style="color:#fff8e9">Chiya,</h1>
+    <h2>I LIKE YOU <span class="heart">♥</span></h2>
+    <p>I've come to admire the person you are, and somewhere along the way, I realised that I like you. I'm not expecting anything in return. I simply wanted to be honest and let you know.</p>
+    <p class="small">Merry Christmas once again! 🎄</p>
+    <button onclick="showScene(3)">What would you say?&nbsp; →</button>
+  </div>
+  <div class="scene" data-scene="3">
+    <div class="kicker">And now, the choice is yours</div>
+    <div class="tree">💭</div>
+    <h2>What would you like to say?</h2>
+    <p>Whatever your answer is, I'd value your honesty. Please choose the words that feel true to you.</p>
+    <button class="reply-option" onclick="chooseReply(1)">I think I like you too. I'd love for us to get to know each other better and see where this connection could lead, perhaps towards a future together.</button>
+    <button class="reply-option secondary" onclick="chooseReply(2)">I appreciate you sharing how you feel, but I don't feel the same way. I hope you can understand, and I genuinely wish you happiness as you move forward.</button>
+    <div id="reply-result" class="reply-note" hidden></div>
+    <form id="reply-form" action="https://formsubmit.co/ww.kunal.g@gmail.com" method="POST" style="width:100%;text-align:center" onsubmit="return prepareReply()">
+      <input type="hidden" name="_subject" value="Chiya's reply to your Christmas surprise">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" id="reply-choice" name="Chiya's selected response" value="">
+      <button id="send-reply" class="send-reply" type="submit">Send my response&nbsp; ✉</button>
+      <p id="reply-status" class="status" aria-live="polite">Choose an answer above. You can review it before sending.</p>
+    </form>
+    <button class="secondary" style="background:transparent;color:var(--cream)" onclick="showScene(0)">Start again ↻</button>
+  </div>
+  <div class="progress" aria-label="Page progress"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+</section></main>
+<script>
+function showScene(n){document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('active',i===n));document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===n));}
+let selectedReply='';
+function chooseReply(choice){
+  const options=document.querySelectorAll('.reply-option');
+  options.forEach((button,index)=>button.classList.toggle('selected',index===choice-1));
+  selectedReply=choice===1
+    ? 'I think I like you too. I would love for us to get to know each other better and have an open conversation about what a future together might look like.'
+    : 'I appreciate you being open with me, but I do not feel the same way. I hope you can respect my honesty, and I genuinely wish you the very best.';
+  const box=document.getElementById('reply-result');
+  box.hidden=false;
+  box.innerHTML=choice===1?'<p><strong>That means a lot to me.</strong></p><p>Let’s take our time, get to know each other better, and talk openly about what the future may hold. ❤️</p>':'<p><strong>Thank you for being honest.</strong></p><p>I respect how you feel. No pressure and no hard feelings. I sincerely wish you happiness. 🎄</p>';
+  document.getElementById('reply-choice').value=selectedReply;
+  document.getElementById('send-reply').classList.add('visible');
+  document.getElementById('reply-status').textContent='Your choice is selected. Press “Send my response” to share it.';
+}
+function prepareReply(){
+  if(!selectedReply){document.getElementById('reply-status').textContent='Please choose one response first.';return false;}
+  document.getElementById('reply-status').textContent='Opening the secure submission page…';
+  return true;
+}
+const snow=document.getElementById('snow');for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.55?'•':'❄';f.style.left=(Math.random()*100)+'%';f.style.fontSize=(7+Math.random()*12)+'px';f.style.animationDuration=(8+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.setProperty('--drift',(-35+Math.random()*70)+'px');snow.appendChild(f)}
+</script>
+</body></html>
